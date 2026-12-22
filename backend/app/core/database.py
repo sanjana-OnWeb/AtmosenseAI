@@ -1,5 +1,4 @@
 
-
 import os
 from pathlib import Path
 from sqlalchemy import create_engine
@@ -24,6 +23,9 @@ if DATABASE_URL.startswith("sqlite"):
     engine_options["connect_args"] = {
         "check_same_thread": False
     }
+else:
+    engine_options["pool_pre_ping"] = True
+    engine_options["pool_recycle"] = 300
 
 engine = create_engine(
     DATABASE_URL,
